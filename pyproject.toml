@@ -1,0 +1,17 @@
+[project]
+name = "runeshot"
+version = "0.1.0"
+description = "RuneShot — Free-to-use 3D FPS desktop aim trainer for Windows built with Python and pygame-ce"
+requires-python = ">=3.11"
+dependencies = [
+    "pygame-ce>=2.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
