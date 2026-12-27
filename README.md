@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="aim_trainer/assets/logo.png" alt="RuneShot Logo" width="240" />
+</p>
+
 # RuneShot
 
 **RuneShot** is a free-to-use 3D FPS aim trainer for Windows built with Python and `pygame-ce`. Train flicking, tracking, precision, and reaction speed in an open-air 3D shooting range with a stationary center crosshair and mouse-look camera.
