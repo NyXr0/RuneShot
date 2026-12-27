@@ -131,3 +131,11 @@ pip install pyinstaller
 - Additional 3D range maps and selectable weapon viewmodels
 - Custom sensitivity converter presets (Valorant, CS2, Apex)
 - Free-to-use ad-supported Windows desktop distribution
+
+---
+
+## License
+
+Copyright (c) 2026 Inayat Ali (`NyXr0`). **All Rights Reserved — Freeware (No Modifications / No Derivatives).**
+
+You are permitted to download and run unmodified copies of **RuneShot** for personal use. Modifying the code/assets or distributing derivative works is not permitted. See [LICENSE](LICENSE) for full terms.
