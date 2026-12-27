@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import json
 import math
-from pathlib import Path
 
 import pygame
 
+from aim_trainer.paths import resource_path
 from aim_trainer.ui.theme import SCREEN_HEIGHT, SCREEN_WIDTH
 
-_ASSET_PATH = Path(__file__).resolve().parent.parent / "assets" / "ak47_low.json"
+_ASSET_PATH = resource_path("assets/ak47_low.json")
 
 
 def _sub(a: tuple[float, float, float], b: tuple[float, float, float]) -> tuple[float, float, float]:

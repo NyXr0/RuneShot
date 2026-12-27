@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pygame
 
+from aim_trainer.paths import resource_path, user_data_dir
 from aim_trainer.scenes.base import AppContext, Scene
 from aim_trainer.scenes.menu import MenuScene
 from aim_trainer.services.audio import AudioService
@@ -17,6 +18,12 @@ from aim_trainer.ui.theme import SCREEN_HEIGHT, SCREEN_WIDTH, Theme
 def run(data_dir: Path | None = None) -> None:
     """Initialize Pygame, load services, and run the main game loop."""
     pygame.init()
+    icon_path = resource_path("assets/logo.png")
+    if icon_path.exists():
+        try:
+            pygame.display.set_icon(pygame.image.load(str(icon_path)))
+        except pygame.error:
+            pass
     screen = pygame.display.set_mode(
         (SCREEN_WIDTH, SCREEN_HEIGHT),
         pygame.SCALED | pygame.RESIZABLE,
@@ -24,7 +31,7 @@ def run(data_dir: Path | None = None) -> None:
     pygame.display.set_caption("RuneShot")
     clock = pygame.time.Clock()
 
-    base_dir = data_dir or Path.cwd()
+    base_dir = data_dir or user_data_dir()
     settings_service = SettingsService(base_dir / "settings.json")
     settings = settings_service.load()
     storage = Storage(base_dir / "aim_trainer.db")

@@ -9,6 +9,7 @@ import pygame
 from aim_trainer.core.camera import Camera
 from aim_trainer.core.scoring import DIFFICULTIES, Difficulty
 from aim_trainer.core.target import Target
+from aim_trainer.paths import resource_path
 from aim_trainer.scenes.base import AppContext, Scene
 from aim_trainer.ui.renderer3d import draw_range_environment, draw_targets_3d
 from aim_trainer.ui.theme import (
@@ -80,10 +81,24 @@ class MenuScene:
         self._scrim = self._build_scrim()
         self._mini_thumb = self._build_mini_range_thumb()
         self._rifle_icon = self._build_mini_rifle()
+        self._brand_logo = self._load_brand_logo()
 
         # Clickable hitboxes
         self._hitboxes: list[tuple[str, pygame.Rect, callable]] = []
         self._build_hitboxes()
+
+    @staticmethod
+    def _load_brand_logo() -> pygame.Surface | None:
+        logo_path = resource_path("assets/logo.png")
+        if not logo_path.exists():
+            return None
+        try:
+            img = pygame.image.load(str(logo_path)).convert_alpha()
+            w, h = img.get_size()
+            emblem = img.subsurface(pygame.Rect(int(w * 0.14), int(h * 0.04), int(w * 0.72), int(h * 0.72)))
+            return pygame.transform.smoothscale(emblem, (40, 40))
+        except pygame.error:
+            return None
 
     @staticmethod
     def _build_scrim() -> pygame.Surface:
@@ -229,7 +244,10 @@ class MenuScene:
         surface.blit(sidebar, (0, 0))
 
         # Brand
-        Theme.draw_icon(surface, "crosshair", (40, 44), 28, PRIMARY_LIGHT)
+        if self._brand_logo is not None:
+            surface.blit(self._brand_logo, (18, 26))
+        else:
+            Theme.draw_icon(surface, "crosshair", (40, 44), 28, PRIMARY_LIGHT)
         b1 = theme.text("RUNE", theme.font_heading, TEXT_PRIMARY)
         b2 = theme.text("SHOT", theme.font_heading, PRIMARY_LIGHT)
         surface.blit(b1, (64, 28))
